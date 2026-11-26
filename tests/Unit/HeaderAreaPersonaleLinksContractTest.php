@@ -47,7 +47,7 @@ test('guest CTA header usa route login Folio', function (): void {
             continue;
         }
         $html = file_get_contents($path);
-        expect($html)->toContain("route('login')");
+        expect($html)->toContain("FrontofficeUrl::fromStoredUrl('/auth/login')");
         expect($html)->not->toContain('FrontofficeUrl::login()');
     }
 });
@@ -79,13 +79,16 @@ test('header area-personale partials non contengono locale hardcoded ne Frontoff
 test('header riusa partial canonici area personale', function (): void {
     $themeRoot = dirname(__DIR__, 2);
     // Dal 2026-11-11 l'header e' uno solo (`sections/header/v1`): `personal-area-guest-parity` e `header-comune` non sono piu' il consumer,
-    // il guest ha `personal-area-login-cta` (gia' coperto sopra) e v1 include il partial `user-dropdown`.
+    // il guest ha `personal-area-login-cta` (gia' coperto sopra); v1 delega a `partials.slim`, che include `user-dropdown`.
     $partial = $themeRoot.'/resources/views/components/sections/header/partials/user-dropdown.blade.php';
+    $slim = $themeRoot.'/resources/views/components/sections/header/partials/slim.blade.php';
     $consumer = $themeRoot.'/resources/views/components/sections/header/v1.blade.php';
 
     expect(file_exists($partial))->toBeTrue();
+    expect(file_exists($slim))->toBeTrue();
     expect(file_exists($consumer))->toBeTrue();
-    expect(file_get_contents($consumer))->toContain('partials.user-dropdown');
+    expect(file_get_contents($consumer))->toContain('partials.slim');
+    expect(file_get_contents($slim))->toContain('partials.user-dropdown');
     expect(file_get_contents($partial))->toContain('FrontofficeRoutes::personalAreaPratiche');
 });
 
