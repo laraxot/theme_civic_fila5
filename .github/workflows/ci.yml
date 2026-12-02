@@ -59,13 +59,42 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     needs: manifest
+    # Il tema si costruisce solo dentro un'app host: style-apply.css importa il CSS di Filament da
+    # laravel/vendor e resources/js/app.js importa Geo e Media da laravel/Modules (alias @modules).
+    # La CI ricostruisce quel layout (laravel/Themes/Civic, laravel/Modules/<M>, laravel/vendor/filament)
+    # invece di cambiare i percorsi del tema. Perche': docs/adr/0014-ci-frontend-nel-layout-host.md
+    defaults:
+      run:
+        working-directory: laravel/Themes/Civic
     steps:
       - uses: actions/checkout@v4
+        with:
+          path: laravel/Themes/Civic
+
+      - name: Moduli host usati dal bundle (Geo, Media)
+        working-directory: laravel
+        run: |
+          git clone --depth 1 -b dev https://github.com/laraxot/module_geo_fila5.git Modules/Geo
+          git clone --depth 1 -b dev https://github.com/laraxot/module_media_fila5.git Modules/Media
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          coverage: none
+          tools: composer
+
+      - name: CSS di Filament nel vendor host
+        working-directory: laravel
+        run: |
+          echo '{"minimum-stability":"stable"}' > composer.json
+          composer require --no-interaction --no-progress --no-scripts --no-plugins "filament/filament:^5"
+          test -f vendor/filament/support/resources/css/index.css
 
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: npm
+          cache-dependency-path: laravel/Themes/Civic/package-lock.json
 
       - name: npm ci, build, lint, test
         env:

@@ -45,6 +45,7 @@ automatica si scrive «Nessuna conferma automatica oggi; proposta: ...»: non si
 - [Profili Paese/ente e terminologia istituzionale](0011-profili-paese-ente-e-terminologia.md) — `lang/<locale>/entity.php`, 13 termini per profilo (#6).
 - [Formati per Paese](0012-formati-per-paese.md) — date/numeri/indirizzi via PHP Intl e config per Paese (#9, #17).
 - [Parita' dei cataloghi e fallback di localizzazione](0013-fallback-di-localizzazione-e-parita-dei-cataloghi.md) — parita' misurata sull'unione delle chiavi (#7).
+- [CI frontend nel layout host](0014-ci-frontend-nel-layout-host.md) — la CI ricostruisce `laravel/Themes`, `Modules` e `vendor` per costruire il tema (#53).
 
 ## Decisioni precedenti (formato libero, non ancora ADR)
 
@@ -56,7 +57,7 @@ Misurato il 2026-11-26.
 
 | Voce | Esito |
 |:---|:---|
-| ADR | 10 (0001-0006, 0010-0013; `index.md` operativo e' stato fuso in questo README il 2026-11-26) |
+| ADR | 11 (0001-0006, 0010-0014; `index.md` operativo e' stato fuso in questo README il 2026-11-26) |
 | Con le sei sezioni nel formato sopra | 2 su 2 (all'inizio mancavano `Driver` e `created`) |
 | Con `## Stato attuale` | 2 su 2 |
 | Con una Conferma che cita un test esistente | 2 su 2, ma in `0001` il test sul symlink **salta** per Civic |
