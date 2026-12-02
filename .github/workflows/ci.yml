@@ -90,7 +90,7 @@ jobs:
           composer require --no-interaction --no-progress --no-scripts --no-plugins "filament/filament:^5"
           test -f vendor/filament/support/resources/css/index.css
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: "22"
           cache: npm
@@ -121,7 +121,7 @@ jobs:
           extensions: mbstring, xml, ctype, json, tokenizer, fileinfo, sqlite3
           coverage: none
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version: "22"
           cache: npm
