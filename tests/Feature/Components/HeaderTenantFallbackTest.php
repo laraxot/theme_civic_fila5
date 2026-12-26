@@ -28,6 +28,8 @@ it('uses a truthful product identity and hides unconfigured tenant links', funct
 })->with([
     'Italian' => ['it', 'Segnalazioni e servizi della città'],
     'English' => ['en', 'City reports and services'],
+    // Until reviewed Maltese copy is available, Malta uses its other official language.
+    'Malta (English fallback)' => ['mt', 'City reports and services'],
 ]);
 
 it('renders only configured social destinations with safe new-tab attributes', function (): void {
