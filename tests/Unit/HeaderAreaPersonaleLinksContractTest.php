@@ -148,3 +148,10 @@ test('header v1 e partial area personale non usano le chiavi e i wrapper dell\'h
         expect($html)->not->toContain('ui::ui.profile');
     }
 });
+
+test('legacy header never constructs an unsolicited Gravatar request', function (): void {
+    $source = file_get_contents(dirname(__DIR__, 2).'/resources/views/components/header-comune.blade.php');
+
+    expect($source)->not->toContain('www.gravatar.com/avatar/')
+        ->not->toContain('md5(strtolower(trim($authUser->email)))');
+});
