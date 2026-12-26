@@ -39,7 +39,8 @@
         $headerData = [
             'brand' => [
                 'name' => $fallbackBrand['name'] ?? 'FixCity',
-                'tagline' => $fallbackBrand['tagline'] ?? ($fallbackTaglines[$locale] ?? $fallbackTaglines['it']),
+                // English is an official language of Malta: never fall back to Italian on /mt.
+                'tagline' => $fallbackBrand['tagline'] ?? ($fallbackTaglines[$locale] ?? $fallbackTaglines['en']),
             ],
             'brand_subtitle' => $brand_subtitle,
             'cta_label' => $cta_label,
