@@ -50,10 +50,8 @@
         $headerAvatarUrl = null;
     }
 
-    // Fallback to Gravatar if no avatar found
-    if (empty($headerAvatarUrl) && !empty($authUser->email)) {
-        $headerAvatarUrl = 'https://www.gravatar.com/avatar/' . md5(strtolower(trim($authUser->email))) . '?s=20&d=mp';
-    }
+    // No Gravatar fallback: use the user initial when a verified local avatar is absent.
+    // External avatar requests can expose IP and a deterministic email hash before consent.
 
     $headerUserInitial = strtoupper((string) \Illuminate\Support\Str::substr($headerUserDisplayName, 0, 1));
 @endphp
