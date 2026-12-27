@@ -44,11 +44,16 @@ Le euristiche sono adattate a Civic, **non** installate come dipendenze o usate 
 | UX-F5 | Geo/Fixcity/Tenant | F2 + API | Wizard luogo/foto, messaggi errori, privacy media, stati e tempi dei ticket | Da eseguire E2E |
 | UX-F6 | Civic/Reviewer | Tutti | Revisione critica indipendente, console/network, difetti P0–P3 | Da eseguire |
 
+## Nota sul tema attivo
+
+Il tenant `fixcity` usa ancora `pub_theme => 'Sixteen'` (`config/local/fixcity/xra.php`): gli screenshot del front office
+fatti il 26/12 sono di Sixteen. Il passaggio a Civic e' una decisione di Marco, non presa qui.
+
 ## Gate e ripresa
 
 - [x] Audit **statico** dei principali componenti e dei test esistenti, con mirate correzioni sui due `dev`.
 - [x] Test Pest/Feature/unit **scritti**, non eseguiti.
-- [ ] `npm run build`, `npm test`, `npm run lint`, Playwright e Axe sul progetto funzionante.
+- [ ] `npm run build`, `npm test`, `npm run lint`, Playwright e Axe sul progetto funzionante. 26/12: `npm run build` riuscito; Pest `tests/Unit` 551 passati, 6 saltati, dopo `npm ci` (senza `node_modules` 17 test PostCSS falliscono per «Cannot find module postcss»: ambiente, non codice). Corretto `layouts/main.blade.php`: il default di `data-geo-theme` era `Sixteen` (`NoSixteenRuntimeReferencesTest`).
 - [ ] PHPStan, Pest, Pint, verifica cross-device e review indipendente.
 - [ ] Traduzioni professionali `mt`, contrasto WCAG provato e screenshot reali.
 - [ ] Nessun PASS dichiarato senza browser e test con report; CI host può fallire prima dei job.
